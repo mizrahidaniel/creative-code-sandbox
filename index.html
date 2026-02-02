@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Code Sandbox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .container {
+            display: flex;
+            height: 100vh;
+            flex-direction: column;
+        }
+        
+        .toolbar {
+            background: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #3e3e3e;
+        }
+        
+        .toolbar h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00d4ff;
+        }
+        
+        .toolbar select {
+            background: #3e3e3e;
+            color: #d4d4d4;
+            border: 1px solid #555;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .toolbar button {
+            background: #00d4ff;
+            color: #1e1e1e;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        
+        .toolbar button:hover {
+            background: #00b8e6;
+        }
+        
+        .toolbar button.secondary {
+            background: #3e3e3e;
+            color: #d4d4d4;
+        }
+        
+        .toolbar button.secondary:hover {
+            background: #4e4e4e;
+        }
+        
+        .main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .editor-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #3e3e3e;
+        }
+        
+        .editor-header {
+            background: #2d2d2d;
+            padding: 8px 15px;
+            font-size: 12px;
+            color: #888;
+            border-bottom: 1px solid #3e3e3e;
+        }
+        
+        #editor {
+            flex: 1;
+            width: 100%;
+        }
+        
+        .preview-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #252525;
+        }
+        
+        .preview-header {
+            background: #2d2d2d;
+            padding: 8px 15px;
+            font-size: 12px;
+            color: #888;
+            border-bottom: 1px solid #3e3e3e;
+        }
+        
+        #preview {
+            flex: 1;
+            border: none;
+            background: white;
+        }
+        
+        .status {
+            background: #007acc;
+            color: white;
+            padding: 4px 15px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="toolbar">
+            <h1>🎨 Creative Code Sandbox</h1>
+            <select id="examples">
+                <option value="">Select Example...</option>
+                <option value="circle">Bouncing Circle</option>
+                <option value="particles">Particle System</option>
+                <option value="spiral">Spiral Pattern</option>
+                <option value="wave">Sine Wave</option>
+            </select>
+            <button id="run">▶ Run</button>
+            <button id="export" class="secondary">Export</button>
+            <button id="clear" class="secondary">Clear</button>
+        </div>
+        
+        <div class="main">
+            <div class="editor-panel">
+                <div class="editor-header">editor.js</div>
+                <div id="editor"></div>
+            </div>
+            
+            <div class="preview-panel">
+                <div class="preview-header">Preview</div>
+                <iframe id="preview"></iframe>
+            </div>
+        </div>
+        
+        <div class="status">Ready • Auto-run on save (Cmd+S)</div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
